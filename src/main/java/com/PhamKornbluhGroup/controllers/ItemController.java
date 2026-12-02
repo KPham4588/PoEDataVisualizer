@@ -155,7 +155,7 @@ private final static Logger itemControllerLogger = LogManager.getLogger(ItemCont
                  stackSize, talismanTier, socket);
 
          ArrayList<ChartData> chartDataArrayList = new ItemChartDataService()
-                 .getItemsAsChartDataByCustomParametersAsCostInChaos(publicStashChangeDTOS);
+                 .convertPublicStashChangeDTOsIntoChartData(publicStashChangeDTOS);
          return chartDataArrayList;
      }
 }
