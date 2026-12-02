@@ -10,6 +10,7 @@ import org.apache.logging.log4j.Logger;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
 
 @Service
@@ -40,6 +41,10 @@ public class ItemChartDataService {
             }
         }
         ArrayList<ChartData> resultList = convertMapToChartDataList(map);
+
+        // Lightweight Charts expects the list to be sorted by timestamp in ascending order, or it won't work
+        resultList.sort(Comparator.comparing(ChartData::getTimeStamp));
+
         return resultList;
     }
 
@@ -100,8 +105,6 @@ public class ItemChartDataService {
             data.setTimeStamp(nextPrice.getTimestamp());
             chartDataArrayList.add(data);
         }
-
         return chartDataArrayList;
     }
-
 }

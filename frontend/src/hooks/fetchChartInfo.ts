@@ -65,8 +65,6 @@ const fetchChartData = async (name: string, league: string): Promise<ChartData[]
                 time: item.timeStamp as UTCTimestamp,
             });
         }
-        // Lightweight Charts requires lists to be sorted by timestamp
-        result.sort((a, b) => a.time - b.time);
 
         console.log("Checkpoint 6 - about to return \"result\"");
         console.log(result);
