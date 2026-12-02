@@ -90,9 +90,11 @@ public class ItemChartDataService {
      *
      * <h3>Implementation:</h3>
      * <ul>
-     *     <li> Attempt to retrieve a pre-existing hashmap entry which matches the timestamp of the new item </li>
-     *     <li> If the timestamp is unique, meaning there is no pre-existing item with the same timestamp, then add the item </li>
-     *     <li> If there is a conflict, meaning two entries have the same timestamp, choose the lower-priced option</li>
+     *     <li> For each {@link PriceDTO} in the provided map, convert it to {@link ChartData} as follows: </li>
+     *     <ul>
+     *          <li> Set the ChartData value using {@link PriceDTO#calculatePriceInChaos()} </li>
+     *          <li> Set the ChartData timeStamp using a simple {@link PriceDTO#getTimestamp()} </li>
+     *     </ul>
      * </ul>
      */
     private ArrayList<ChartData> convertMapToChartDataList(HashMap<Long, PriceDTO> map) {
