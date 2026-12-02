@@ -10,6 +10,8 @@ export function useChartData(name: string, league: string) {
     return useQuery({
         queryKey: ["items", name, league],
         queryFn: () => fetchChartData(name, league),
+        staleTime: 5 * 60 * 1000,      // treat data as fresh for 5 minutes
+        refetchOnWindowFocus: false,   // never refetch just because the tab regained focus
     });
 }
 
@@ -48,8 +50,8 @@ const fetchChartData = async (name: string, league: string): Promise<ChartData[]
             console.log("item value is: " + item.value);
             console.log("item value as string is: " + JSON.stringify(item.value));
 
-            console.log("item timestamp is: " + item.timeStamp);
-            console.log("item timestamp as string is: " + JSON.stringify(item.timeStamp));
+            console.log("item timeStamp is: " + item.timeStamp);
+            console.log("item timeStamp as string is: " + JSON.stringify(item.timeStamp));
 
             console.log("item chartData is: " + item.ChartData);
             console.log("item chartData as string is: " + JSON.stringify(item.ChartData));
@@ -63,6 +65,8 @@ const fetchChartData = async (name: string, league: string): Promise<ChartData[]
                 time: item.timeStamp as UTCTimestamp,
             });
         }
+        // Lightweight Charts requires lists to be sorted by timestamp
+        result.sort((a, b) => a.time - b.time);
 
         console.log("Checkpoint 6 - about to return \"result\"");
         console.log(result);
