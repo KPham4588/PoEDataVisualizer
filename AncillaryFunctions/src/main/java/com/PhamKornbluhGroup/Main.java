@@ -1,6 +1,6 @@
 package com.PhamKornbluhGroup;
 
-import static com.PhamKornbluhGroup.GGGProcessOrchestrator.GetGGGDataAndInsertResult;
+import static com.PhamKornbluhGroup.GGGPublicStashProcessOrchestrator.GetGGGDataAndInsertResult;
 
 public class Main {
     public static void main(String[] args) {

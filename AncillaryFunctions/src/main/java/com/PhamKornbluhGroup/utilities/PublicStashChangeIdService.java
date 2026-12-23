@@ -7,10 +7,10 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.net.URL;
 
-public class ChangeIdService {
+public class PublicStashChangeIdService {
     private final String changeIdUrl;
 
-    public ChangeIdService(String changeIdUrl) {
+    public PublicStashChangeIdService(String changeIdUrl) {
         this.changeIdUrl = changeIdUrl;
     }
 

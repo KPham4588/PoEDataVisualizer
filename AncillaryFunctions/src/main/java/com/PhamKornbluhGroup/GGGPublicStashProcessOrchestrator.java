@@ -3,7 +3,7 @@ package com.PhamKornbluhGroup;
 import com.PhamKornbluhGroup.DAO.ResultDAO;
 import com.PhamKornbluhGroup.DTO.ResultDTO;
 import com.PhamKornbluhGroup.jsonParsing.JSONParser;
-import com.PhamKornbluhGroup.utilities.ChangeIdService;
+import com.PhamKornbluhGroup.utilities.PublicStashChangeIdService;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -15,22 +15,24 @@ import org.apache.logging.log4j.Logger;
  * 3. it inserts the result to the database
  * 4. it logs errors and successes as needed
  */
-public class GGGProcessOrchestrator {
-    private final static Logger GGGProcessOrchestratorLogger = LogManager.getLogger(GGGProcessOrchestrator.class);
+public class GGGPublicStashProcessOrchestrator {
+    private final static Logger GGGPublicStashProcessOrchestratorLogger = LogManager.getLogger(GGGPublicStashProcessOrchestrator.class);
 
     // for now, we get data X amounts of instances, but later on we might run on a timer and when the timer
     // expires, we let the last instance finish and close out the program
-    private final static int NUMBER_OF_TIMES_WE_GET_DATA = 5;
-    private final static String GGG_CHANGE_ID_URL = "https://www.pathofexile.com/api/trade/data/change-ids";
+    private static final int NUMBER_OF_TIMES_WE_GET_DATA = 5;
+    private static final String GGG_CHANGE_ID_URL = "https://www.pathofexile.com/api/trade/data/change-ids";
+    private static final GGGAPIHandler.APIType API_TYPE = GGGAPIHandler.APIType.PUBLIC_STASHES;
+
 
     static void GetGGGDataAndInsertResult() {
-        ChangeIdService changeIdService = new ChangeIdService(GGG_CHANGE_ID_URL);
-        String changeId = changeIdService.fetchLatestPageChangeId();
+        PublicStashChangeIdService publicStashChangeIdService = new PublicStashChangeIdService(GGG_CHANGE_ID_URL);
+        String changeId = publicStashChangeIdService.fetchLatestPageChangeId();
         GGGAPIHandler apiHandler = new GGGAPIHandler();
 
         for (int i = 0; i < NUMBER_OF_TIMES_WE_GET_DATA; i++) {
             try {
-                APIResultData result = apiHandler.fetchPublicStashData(changeId);
+                APIResultData result = apiHandler.fetchPublicStashData(API_TYPE, changeId);
                 ResultDTO resultDTO = JSONParser.parseAPIResultData(result);
 
                 if ((resultDTO.getStashes() == null) || resultDTO.getStashes().isEmpty()) {
@@ -44,11 +46,11 @@ public class GGGProcessOrchestrator {
                     return;
                 }
 
-                GGGProcessOrchestratorLogger.log(Level.INFO, "Finished inserting for change ID {}", changeId);
+                GGGPublicStashProcessOrchestratorLogger.log(Level.INFO, "Finished inserting for change ID {}", changeId);
                 changeId = resultDTO.getNextChangeId();
             }
             catch (Exception e) {
-                GGGProcessOrchestratorLogger.log(Level.ERROR, e.getMessage());
+                GGGPublicStashProcessOrchestratorLogger.log(Level.ERROR, e.getMessage());
             }
         }
     }
