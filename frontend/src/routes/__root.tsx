@@ -9,7 +9,7 @@ function RootComponent() {
     return (
         <QueryClientProvider client={queryClient}>
             <div className="root">
-                <div className="parent">
+                <div className="parent background-brown">
                     <Header/>
                     <div className="main-body">
                         <Outlet/>

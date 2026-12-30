@@ -88,8 +88,8 @@ const getDefaultChart = (referenceCurrent: HTMLDivElement) => {
         autoSize: true,
 
         layout: {
-            textColor: 'black',
-            background: {type: ColorType.Solid, color: 'rgba(158,157,157,0.6)'},
+            textColor: 'white',
+            background: {type: ColorType.Solid, color: 'rgba(0,0,0,0.6)'},
             fontSize: 24,
         },
 
@@ -102,7 +102,9 @@ const getDefaultChart = (referenceCurrent: HTMLDivElement) => {
 
 const getDefaultAreaSeriesOptions = () => {
     return {
-        lineColor: '#0043fa',
+        textColor: 'black',
+        background: { type: 'solid', color: 'white' },
+        lineColor: '#edebd7' /*'#0043fa'*/,
         topColor: 'rgba(0,67,250,0.8)',
         bottomColor: 'rgba(0, 67, 250, 0.08)',
         baseLineStyle: 4,

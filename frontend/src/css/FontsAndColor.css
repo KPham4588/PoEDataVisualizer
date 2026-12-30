@@ -6,3 +6,30 @@
     color: white;
 }
 
+.background-white {
+    background-color: white;
+}
+
+.background-brown {
+    background-color: #423E37;
+}
+
+.background-gold {
+    background-color: #E3B23C;
+}
+
+.background-grey {
+    background-color: #6E675F;
+}
+
+.background-eggshell {
+    background-color: #EDEBD7;
+}
+
+.background-granite {
+    background-color: #A39594;
+}
+
+.background-black {
+    background-color: #000000;
+}
