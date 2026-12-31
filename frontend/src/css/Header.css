@@ -41,6 +41,7 @@
     border-radius: 50px;
     background-color: rgb(19, 38, 80);
     text-decoration: none;
+    text-shadow: #000000 2px 2px;
 
     display: flex;
     justify-content: center;
