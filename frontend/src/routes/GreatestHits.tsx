@@ -1,13 +1,30 @@
 // src/routes/GreatestHits.tsx
 import '../css/GreatestHits.css';
+import '../css/FontsAndColor.css';
 import { createFileRoute } from '@tanstack/react-router';
 import DefaultAreaChart from "../DefaultAreaChart.tsx";
 
 function GreatestHits() {
     return (
-        <div className="greatest-hits">
-            <p>The absolute greatest hits of all time!</p>
-            <DefaultAreaChart/>
+        <div className="greatest-hits background-black">
+            <h1 className={"white"}>Best Sellers of All Time</h1>
+
+            <div className="row">
+                <div className="small-row">
+                    <div className="image-container">
+                        <img src={"/assets/Divine_Orb_inventory_icon.png"} alt={"Divine Orb"} />
+                    </div>
+                    <div className="text-container">
+                        <h1 className={"white"}>
+                            Divine Orbs
+                        </h1>
+                    </div>
+                </div>
+
+                <div className="chart-container">
+                    <DefaultAreaChart/>
+                </div>
+            </div>
         </div>
     );
 }

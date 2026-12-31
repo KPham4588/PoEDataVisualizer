@@ -40,10 +40,8 @@
 
     border-radius: 50px;
     background-color: rgb(19, 38, 80);
-
-    color: rgb(159, 155, 155);
-    text-shadow: #000000 2px 2px;
     text-decoration: none;
+    text-shadow: #000000 2px 2px;
 
     display: flex;
     justify-content: center;
@@ -77,7 +75,7 @@
 
 #active.header-menu-button {
     background-color: rgb(68, 94, 158);
-    color: black;
+    color: white;
 }
 
 .header-menu-button a {
