@@ -20,7 +20,8 @@
     box-sizing: border-box;
     padding-left: 2vw;
     padding-right: 2vw;
-    column-gap: 5vw;
+    column-gap: 3vw;
+    align-items: center;
 }
 
 .small-row {
@@ -29,12 +30,13 @@
     box-sizing: border-box;
     column-gap: 2vw;
     align-items: center;
+    height: clamp(15vh, 30vh, 40vh);
 }
 
 .chart-container {
     flex: 2;
     min-width: 0;
-    height: 350px;
+    height: clamp(15vh, 30vh, 40vh);
     padding-left: 2rem;
     padding-right: 5rem;
     padding-top: 5vh;
