@@ -7,7 +7,7 @@ import DefaultAreaChart from "../DefaultAreaChart.tsx";
 function GreatestHits() {
     return (
         <div className="greatest-hits background-black">
-            <h1 className={"white"} style={{ textAlign: "center" }}>Best Sellers of All Time</h1>
+            <h1 className={"white"}>Best Sellers of All Time</h1>
 
             <div className="row">
                 <div className="small-row">
@@ -21,7 +21,7 @@ function GreatestHits() {
                     </div>
                 </div>
 
-                <div className="chart-container" style={{ textAlign: "center", alignItems: "center" }}>
+                <div className="chart-container">
                     <DefaultAreaChart/>
                 </div>
             </div>
